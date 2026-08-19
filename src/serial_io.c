@@ -6,7 +6,7 @@ static unsigned char rcnt;
 char * serial_buf;
 char data_received = 0;
 
-void serial_init() {
+void serial_init(void) {
   rcnt = 0;
 
   SCON = 0x50;
@@ -21,7 +21,7 @@ void serial_init() {
   IE = 0x90;
 }
 
-void serial_handler(void) __interrupt 4 {
+void serial_handler(void) __interrupt(4) {
   if (RI) {
     RI = 0;
     if (SBUF == '\n' || rcnt >= SERIAL_BUF_SIZE - 2) {
@@ -39,7 +39,7 @@ void set_output_buf(char * buf) {
   serial_buf = buf;
 }
 
-void clear_output_buf() {
+void clear_output_buf(void) {
   for (char i = 0; i<SERIAL_BUF_SIZE; i++) {
     serial_buf[i] = ' ';
   }
@@ -47,6 +47,6 @@ void clear_output_buf() {
   data_received = 0;
 }
 
-char serial_data_received(){
+char serial_data_received(void){
   return data_received;
 }
