@@ -87,4 +87,10 @@
 void clock_demultiplexer(void);
 void clear_screen(void);
 
+/* X25045 supervisory EEPROM (U11): active-high RESET for the 8051.
+ * A falling edge on CS (PROM_CS_) pets the watchdog. WD1/WD0 = 11 disables it. */
+void watchdog_init(void);
+void watchdog_kick(void);
+void watchdog_disable(void);
+
 #endif /* UTILS_H */

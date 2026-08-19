@@ -135,6 +135,6 @@ void parse_serial_data(char * serial_data) {
   //strcpy(text, serial_output_buf);
   clear_output_buf();
 }
-void draw_display() {
+void draw_display(void) {
   draw_screen(display_text, fill_props);
 }
